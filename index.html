@@ -562,7 +562,7 @@ header{
 .cost-row.total-row{border-top:1px solid #344333;margin-top:.5rem;padding-top:.9rem;color:var(--primary);font-size:1.05rem;font-weight:900}
 .cart-assurance{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;color:#aab8a6;font-size:.72rem;margin:1rem 0}
 .cart-assurance span{white-space:nowrap}
-.checkout-main-btn{min-height:54px;font-size:1rem;display:flex;justify-content:center;align-items:center;gap:12px}
+.checkout-main-btn{min-height:54px;font-size:1rem;display:flex;justify-content:center;align-items:center;gap:12px};position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;isolation:isolate
 .checkout-main-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .cart-empty-state{text-align:center;padding:2rem 1rem;background:#0d150f;border:1px dashed #3b4b38;border-radius:16px}
 .cart-empty-icon{font-size:2.6rem;opacity:.8}
@@ -921,7 +921,7 @@ header{
       <div id="cart-items-list" style="margin:1.5rem 0;"></div>
       <div class="cost-box" id="cart-cost-box"></div>
       <div class="cart-assurance"><span>✓ قیمت‌ها به تومان</span><span>✓ هزینه ارسال شفاف</span><span>✓ تأیید سفارش پیش از ارسال</span></div>
-      <button class="btn-full checkout-main-btn" id="checkoutContinueBtn" onclick="showStep2()">ادامه ثبت سفارش <span>←</span></button>
+      <button type="button" class="btn-full checkout-main-btn" id="checkoutContinueBtn">ادامه ثبت سفارش <span aria-hidden="true">←</span></button>
       <button class="btn-full gray" onclick="closeCart()">بستن</button>
     </div>
     <div id="step-2" style="display:none;">
@@ -1680,6 +1680,41 @@ function showStep2(){
   if(summary) summary.innerHTML = `<span>${cart.length} قلم کالا</span><b>${t.finalTotal.toLocaleString()} تومان</b><button type="button" onclick="document.getElementById('step-1').style.display='block';document.getElementById('step-2').style.display='none';document.getElementById('checkout-step-cart').classList.add('active');document.getElementById('checkout-step-cart').classList.remove('done');document.getElementById('checkout-step-info').classList.remove('active');">ویرایش سبد</button>`;
   renderCart();
 }
+// Robust checkout-step activation for mobile browsers.
+(function bindCheckoutContinue(){
+  const bind = () => {
+    const button = document.getElementById('checkoutContinueBtn');
+    if (!button || button.dataset.bound === '1') return;
+    button.dataset.bound = '1';
+    const activate = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (button.disabled) return;
+      try {
+        if (!Array.isArray(cart) || cart.length === 0) {
+          toast('ابتدا یک محصول به سبد خرید اضافه کنید');
+          return;
+        }
+        showStep2();
+        const step2 = document.getElementById('step-2');
+        if (step2 && getComputedStyle(step2).display !== 'none') {
+          requestAnimationFrame(() => step2.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
+      } catch (error) {
+        console.error('Checkout step error:', error);
+        toast('نمایش فرم ثبت سفارش با خطا روبه‌رو شد؛ صفحه را تازه‌سازی کنید');
+      }
+    };
+    button.addEventListener('click', activate, { capture: true });
+    button.addEventListener('touchend', activate, { capture: true, passive: false });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind, { once: true });
+  } else {
+    bind();
+  }
+})();
+
 function safeCardNumber(){
   return /^[0-9\- ]{12,25}$/.test(String(SHOP_SETTINGS.cardNumber || '').trim()) ? SHOP_SETTINGS.cardNumber.trim() : '';
 }
