@@ -602,6 +602,43 @@ header{
 @media(max-width:520px){.admin-entry-btn{padding:.55rem .65rem;font-size:.78rem}.admin-entry-btn span{display:inline}}
 @media(max-width:380px){.admin-entry-btn span{display:none}.admin-entry-btn{width:40px;height:40px;padding:0}}
 
+/* ===== PREMIUM SYSTEM ===== */
+:root{--dark:#080A09;--card:#111512;--panel:#0d100e;--primary:#B6FF3B;--primary-dark:#7f9f4a;--text:#F5F7F2;--muted:#929A92;--line:#222a23;--ink:#0b1005}
+body{background:var(--dark)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.btn-add,.cart-float,.qty-btn,.page-btn.active,.btn-cat.active-cat,.btn-copy,.pending-badge,.btn-hero,.btn-full:not(.gray):not(.green):not(.whatsapp),.flavor-btn.selected{background:#B6FF3B!important;color:var(--ink)!important}
+button:active{transform:scale(.97)}
+header{gap:1rem;flex-wrap:nowrap;border-bottom:1px solid var(--line);box-shadow:none}
+.logo{direction:ltr;letter-spacing:3px;font-weight:800;font-size:1.15rem}
+.top-nav{display:flex;gap:1.4rem}.top-nav a{cursor:pointer;color:var(--muted);font-size:.85rem}.top-nav a:hover{color:var(--text)}
+.nav-btns>.btn-nav:first-child,.nav-btns>.theme-toggle,.cart-float{display:none}
+@media(max-width:768px){.nav-btns>.insta-header-icon{display:none}}
+.admin-entry-btn span{display:none}.admin-entry-btn,.icon-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);cursor:pointer;position:relative}
+.icon-btn b{position:absolute;top:-6px;left:-6px;background:#B6FF3B;color:var(--ink);border-radius:9px;min-width:18px;font-size:.65rem}
+.hero-banner{min-height:min(72vh,620px);border-radius:6px;border-color:var(--line);justify-content:flex-start;direction:ltr;box-shadow:none}
+.banner-content{text-align:left;direction:ltr;max-width:820px;padding:clamp(1.4rem,5vw,4.5rem)}
+.banner-content h1{font-size:clamp(2.6rem,7.5vw,6rem);line-height:.98;letter-spacing:-.04em;unicode-bidi:plaintext}
+.banner-content h1:after{margin:24px 0 0}.banner-content p{max-width:46ch;unicode-bidi:plaintext}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}.btn-hero{border-radius:6px;box-shadow:none}
+.btn-ghost{margin-top:1.4rem;background:none;border:1px solid #526052;color:var(--text);border-radius:6px;padding:.9rem 1.6rem;font-weight:700;cursor:pointer}
+.home-cat-card,.product-card,.d-mini,.home-support-box{background:var(--card);border-color:var(--line);border-radius:8px;box-shadow:none}
+.home-cat-card [data-lucide]{width:32px;height:32px;color:var(--primary);margin:8px 0 12px}
+.products-grid .product-card{padding:.7rem;align-items:stretch;text-align:right}
+.product-card img{height:auto;aspect-ratio:1;width:100%;border-radius:4px;background:#171c18;transition:transform .4s}
+.product-card:hover img{transform:scale(1.035)}
+.product-card .stock-badge{align-self:flex-start}.product-card .btn-add{margin-top:auto}
+.btn-add,.btn-full,.flavor-btn,.btn-cat,.btn-sub-cat{border-radius:6px}
+.faq{max-width:820px;margin:3rem auto 0}.faq h3{margin:1.5rem 0 .6rem}.faq ol{padding-right:1.2rem;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:.9rem 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted)}
+.order-done{text-align:center}.order-done code{display:block;direction:ltr;font-size:1.3rem;color:var(--primary);margin:.6rem}
+@keyframes scrollLeft{to{transform:translateX(50%)}}
+html.light{--dark:#f3f5f0;--card:#fff;--panel:#e9ede5;--text:#101410;--muted:#566056;--line:#d8ded3;--primary:#3d6500}
+html.light #shop-search{background:#fff!important;color:#101410!important}
+html.light header{background:#fffffff0}html.light .hero-banner{--text:#F5F7F2;--primary:#B6FF3B}
+@media(max-width:900px){.top-nav{display:none}}
+@media(max-width:768px){.hero-banner{min-height:68vh}#pd-add{position:sticky;bottom:10px;z-index:5;background:#B6FF3B;color:var(--ink)}.chat-widget{width:44px;height:44px;bottom:12px;left:12px}}
+@media(max-width:420px){header{padding:.6rem}.logo{font-size:.85rem;letter-spacing:1px;gap:6px}.nav-btns{gap:.3rem}.admin-entry-btn{display:none}}
+
 </style>
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
@@ -628,7 +665,8 @@ header{
 </div>
 
 <header>
-  <div class="logo" onclick="showPage('home')"><i data-lucide="dumbbell"></i> fitforgeshop.ir</div>
+  <div class="logo" onclick="showPage('home')"><i data-lucide="dumbbell"></i> FITFORGE</div>
+  <nav class="top-nav"><a onclick="showPage('shop')">فروشگاه</a><a onclick="goShopWithCat('suppl')">مکمل‌ها</a><a onclick="goShopWithCat('gear')">تجهیزات</a><a onclick="goShopWithCat('cloth-m')">مردانه</a><a onclick="goShopWithCat('cloth-w')">بانوان</a><a onclick="showPage('info')">درباره ما</a></nav>
   <div class="nav-btns">
     <button class="btn-nav" onclick="showPage('shop')"><i data-lucide="store"></i> فروشگاه</button>
     <button class="admin-entry-btn" type="button" onclick="openAdminPin()"><i data-lucide="shield-check"></i><span>پنل مدیریت</span></button>
@@ -636,7 +674,9 @@ header{
       <i data-lucide="instagram" id="headerInstaIcon"></i>
     </a>
     <button class="theme-toggle" onclick="toggleTheme()"><i data-lucide="sun-moon"></i></button>
-    <button class="hamburger" onclick="openSideMenu()"><span></span><span></span><span></span></button>
+    <button class="icon-btn" aria-label="جستجو" onclick="showPage('shop');document.getElementById('shop-search').focus()"><i data-lucide="search"></i></button>
+    <button class="icon-btn" aria-label="سبد خرید" onclick="openCart()"><i data-lucide="shopping-bag"></i><b id="cart-count-top">0</b></button>
+    <button class="hamburger" aria-label="منو" onclick="openSideMenu()"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -653,9 +693,10 @@ header{
       <img id="floatImgLeft" src="" alt="">
     </div>
     <div class="banner-content">
-      <h1 id="bannerTitle">FitForge</h1>
+      <h1 id="bannerTitle">ENGINEER YOUR PERFORMANCE.</h1>
       <p id="bannerText">مکمل‌ها، تجهیزات و پوشاک ورزشی</p>
-      <button class="btn-hero" onclick="showPage('shop')" id="bannerBtn">ورود به فروشگاه</button>
+      <button class="btn-hero" onclick="showPage('shop')" id="bannerBtn">EXPLORE PRODUCTS</button>
+      <button class="btn-ghost" onclick="showPage('info')">DISCOVER FITFORGE</button>
     </div>
   </div>
 
@@ -681,6 +722,7 @@ header{
       <button class="btn-nav" id="homeWhatsappBtn" style="display:none;background:#25D366" onclick="openWhatsappChat()">واتساپ</button>
     </div>
   </div>
+  <section class="faq"><h3>روند سفارش</h3><ol><li>انتخاب محصول و ثبت اطلاعات</li><li>ارسال فاکتور و واریز</li><li>تأیید پرداخت و موجودی، سپس ارسال</li></ol><h3>پرسش‌های متداول</h3><details><summary>هزینه ارسال چطور حساب می‌شود؟</summary><p>هزینهٔ ارسال هر محصول در صفحهٔ محصول و سبد خرید نمایش داده و به مبلغ نهایی اضافه می‌شود.</p></details><details><summary>پرداخت چطور است؟</summary><p>کارت به کارت، به کارتی که در مرحلهٔ نهایی سفارش نمایش داده می‌شود. کد سفارش را در پیام واریز بنویسید.</p></details><details><summary>اگر کالا مغایرت داشت؟</summary><p>با پشتیبانی تلگرام @Fitforgeshop تماس بگیرید.</p></details></section>
 </div>
 
 <div class="page" id="page-shop">
@@ -726,7 +768,7 @@ header{
           <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
         </div>
         <div id="pd-desc" class="product-detail-desc"></div>
-        <button class="btn-full green" style="font-size:1.1rem;padding:1rem;" onclick="addDetailToCart()">
+        <button id="pd-add" class="btn-full green" style="font-size:1.1rem;padding:1rem;" onclick="addDetailToCart()">
           🛒 افزودن به سبد خرید
         </button>
         <button class="share-btn" onclick="shareProduct()">
@@ -924,6 +966,7 @@ header{
       <button type="button" class="btn-full checkout-main-btn" id="checkoutContinueBtn">ادامه ثبت سفارش <span aria-hidden="true">←</span></button>
       <button class="btn-full gray" onclick="closeCart()">بستن</button>
     </div>
+    <div id="step-3" class="order-done" style="display:none"></div>
     <div id="step-2" style="display:none;">
       <div class="cart-heading"><div><h2>اطلاعات گیرنده</h2><p>برای ارسال درست سفارش، اطلاعات را دقیق وارد کن.</p></div><span class="secure-note"><i data-lucide="lock"></i> اطلاعات امن</span></div>
       <div class="checkout-summary" id="checkout-summary"></div>
@@ -1009,6 +1052,7 @@ async function apiCall(endpoint, method = 'GET', data = null) {
   const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
   if (token) headers['Authorization'] = 'Bearer ' + token;
   const options = { method, headers };
+  if (method === 'GET' && AbortSignal.timeout) options.signal = AbortSignal.timeout(15000);
   if (data !== null) options.body = JSON.stringify(data);
   const res = await fetch(API_URL + endpoint, options);
   const text = await res.text();
@@ -1047,9 +1091,7 @@ let bannerSettings = {
   bg: '',
   floatingPairs: [],
   rotationSpeed: 4,
-  title: 'FitForge',
-  text: 'مکمل‌ها، تجهیزات و پوشاک ورزشی',
-  btn: 'ورود به فروشگاه'
+  title: '', text: '', btn: ''
 };
 let floatingPairIndex = 0;
 let floatingTimer = null;
@@ -1089,6 +1131,7 @@ function navigateTo(page, params = {}, replace = false) {
 
 window.addEventListener('popstate', function(e) {
   isPopState = true;
+  setTimeout(() => { isPopState = false; });
   
   // اگه صفحه جزئیات محصول باز بود، ببندش
   const detailPage = document.getElementById('product-detail-page');
@@ -1207,9 +1250,9 @@ function renderBanners(){
   const btn = document.getElementById('bannerBtn');
   const hasBg = !!safeUrl(bannerSettings.bg) && !isPlaceholder(bannerSettings.bg);
   if(bgImg){ bgImg.style.display = hasBg ? 'block' : 'none'; if(hasBg) bgImg.src = proxyImage(bannerSettings.bg); }
-  if(title) title.textContent = bannerSettings.title || 'FitForge';
-  if(text) text.textContent = bannerSettings.text || 'مکمل‌ها، تجهیزات و پوشاک ورزشی';
-  if(btn) btn.textContent = bannerSettings.btn || 'ورود به فروشگاه';
+  if(title) title.textContent = (bannerSettings.title && bannerSettings.title!=='FitForge') ? bannerSettings.title : 'ENGINEER YOUR PERFORMANCE.';
+  if(text) text.textContent = bannerSettings.text || 'Premium sports nutrition, performance essentials, and equipment — selected for those who demand more.';
+  if(btn) btn.textContent = bannerSettings.btn || 'EXPLORE PRODUCTS';
   floatingPairIndex = 0;
   showCurrentFloatingPair();
   startFloatingTimer();
@@ -1390,7 +1433,7 @@ function renderDiscountTrack(){
   track.innerHTML = [...discounted,...discounted].map(p=>{
     const final = Math.round(p.price*(1-p.discount/100));
     const slug = slugify(p.name);
-    return `<div class="d-mini" onclick="openProductDetail('${esc(p.id)}', false, '${esc(slug)}')"><img src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/90x90/16213e/ff4d2e?text=FitForge'"><div class="d-badge">%${esc(p.discount)}</div><h4>${esc(p.name.slice(0,30))}</h4><div class="op">${Number(p.price||0).toLocaleString()}</div><div class="np">${final.toLocaleString()} تومان</div></div>`;
+    return `<div class="d-mini" onclick="openProductDetail('${esc(p.id)}', false, '${esc(slug)}')"><img loading="lazy" decoding="async" src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/90x90/16213e/ff4d2e?text=FitForge'"><div class="d-badge">%${esc(p.discount)}</div><h4>${esc(p.name.slice(0,30))}</h4><div class="op">${Number(p.price||0).toLocaleString()}</div><div class="np">${final.toLocaleString()} تومان</div></div>`;
   }).join('');
 }
 function renderMainCats(){ const box = document.getElementById('mainCats'); box.innerHTML = '<button class="btn-cat active-cat" onclick="filterMain(null,this)">همه</button>' + Object.keys(CATS).map(k=>`<button class="btn-cat" onclick="filterMain('${k}',this)">${CATS[k].label}</button>`).join(''); }
@@ -1484,7 +1527,7 @@ function renderProducts(list){
     const finalPrice = hasDiscount ? Math.round(p.price*(1-p.discount/100)) : p.price;
     let stockBadge = p.stock<=0 ? '<span class="stock-badge stock-out">ناموجود</span>' : (p.stock<=3 ? `<span class="stock-badge stock-low">فقط ${p.stock} عدد</span>` : '<span class="stock-badge stock-ok">موجود</span>');
     const slug = slugify(p.name);
-    return `<div class="product-card" onclick="openProductDetail('${esc(p.id)}', false, '${esc(slug)}')"><img src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/150x150/16213e/ff4d2e?text=FitForge'"><h3>${esc(p.name)}</h3>${stockBadge}${hasDiscount?`<div style="text-decoration:line-through;color:#888;font-size:.8rem">${Number(p.price||0).toLocaleString()}</div>`:''}<div class="price">${finalPrice.toLocaleString()} تومان</div><button class="btn-add" ${p.stock<=0?'disabled':''} onclick="event.stopPropagation();event.preventDefault();addToCart('${esc(p.id)}')">${p.stock<=0?'ناموجود':'🛒 افزودن'}</button></div>`;
+    return `<div class="product-card" onclick="openProductDetail('${esc(p.id)}', false, '${esc(slug)}')"><img loading="lazy" decoding="async" src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/150x150/16213e/ff4d2e?text=FitForge'"><h3>${esc(p.name)}</h3>${stockBadge}${hasDiscount?`<div style="text-decoration:line-through;color:#888;font-size:.8rem">${Number(p.price||0).toLocaleString()}</div>`:''}<div class="price">${finalPrice.toLocaleString()} تومان</div><button class="btn-add" ${p.stock<=0?'disabled':''} onclick="event.stopPropagation();event.preventDefault();addToCart('${esc(p.id)}')">${p.stock<=0?'ناموجود':'🛒 افزودن'}</button></div>`;
   }).join('');
 }
 function renderPagination(totalPages){
@@ -1598,7 +1641,12 @@ function qtyInCart(productId){
   return cart.reduce((s,i)=>s + (String(i.id) === String(productId) ? (i.qty||1) : 0), 0);
 }
 function updateCartBadge(){
-  document.getElementById('cart-count').textContent = cart.reduce((s,i)=>s+(i.qty||1), 0);
+  const count = cart.reduce((s,i)=>s+(i.qty||1), 0);
+  const badge = document.getElementById('cart-count');
+  const topBadge = document.getElementById('cart-count-top');
+  if(badge) badge.textContent = count;
+  if(topBadge) topBadge.textContent = count;
+  try { localStorage.setItem('ff_cart_v1', JSON.stringify(cart)); } catch(e){}
 }
 function addToCart(id){
   const p = allProducts.find(x=>x.id==id);
@@ -1633,6 +1681,24 @@ function renderCart(){
       `<div class="cost-row total-row"><span>مبلغ قابل پرداخت</span><span>${t.finalTotal.toLocaleString()} تومان</span></div>`;
   }
 }
+function restoreCart(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('ff_cart_v1') || '[]');
+    cart = Array.isArray(saved) ? saved.filter(i => i && i.id != null) : [];
+  } catch(e){ cart = []; }
+  if(allProducts.length){
+    cart = cart.filter(i=>{
+      const p=allProducts.find(x=>String(x.id)===String(i.id));
+      if(!p || Number(p.stock)<=0) return false;
+      i.qty=Math.max(1,Math.min(Number(i.qty)||1,Number(p.stock)||1));
+      i.price=p.discount>0?Math.round(Number(p.price)*(1-Number(p.discount)/100)):Number(p.price)||0;
+      i.shippingCost=Number(p.shippingCost)||0;
+      return true;
+    });
+  }
+  updateCartBadge();
+  renderCart();
+}
 function changeCartQty(index, delta){
   const item = cart[index]; if(!item) return;
   const newQty = (item.qty || 1) + delta;
@@ -1649,6 +1715,10 @@ function openCart(){
   document.getElementById('checkout-step-cart')?.classList.add('active');
   document.getElementById('checkout-step-cart')?.classList.remove('done');
   document.getElementById('checkout-step-info')?.classList.remove('active');
+  const done = document.getElementById('step-3');
+  if(done) done.style.display='none';
+  const progress = document.querySelector('.checkout-progress');
+  if(progress) progress.style.display='';
   renderCart();
   navigateTo('cart');
 }
@@ -1725,7 +1795,10 @@ function checkDiscount(){
   if(discountCodes[code]!==undefined){ el.innerHTML=`<span style="color:#4caf50">✓ کد معتبر — ${esc(discountCodes[code])}٪ تخفیف</span>`; }
   else { el.innerHTML='<span style="color:#b7f34a">✗ کد نامعتبر</span>'; }
   renderCart();
+  const total = cartTotals(code).finalTotal.toLocaleString() + ' تومان';
+  document.querySelectorAll('#cardInfoBox b, #checkout-summary b').forEach(b => b.textContent = total);
 }
+function faToEn(v){ return String(v).replace(/[۰-۹٠-٩]/g, d => d.charCodeAt(0) & 15); }
 function copyCardNumber(){
   const num = safeCardNumber();
   if(!num){ toast('شماره کارت در دسترس نیست'); return; }
@@ -1737,11 +1810,11 @@ function copyCardNumber(){
 async function finalizeOrder(platform){
   const fname=document.getElementById('c-fname').value.trim();
   const lname=document.getElementById('c-lname').value.trim();
-  const phone=document.getElementById('c-phone').value.trim().replace(/\s/g,'');
+  const phone=faToEn(document.getElementById('c-phone').value.trim()).replace(/\s/g,'');
   const province=document.getElementById('c-province').value.trim();
   const city=document.getElementById('c-city').value.trim();
   const addr=document.getElementById('c-addr').value.trim();
-  const zip=document.getElementById('c-zip').value.trim().replace(/\s/g,'');
+  const zip=faToEn(document.getElementById('c-zip').value.trim()).replace(/\s/g,'');
   if(!fname||!lname||!phone||!province||!city||!addr||!zip){toast('همه‌ی فیلدهای ستاره‌دار رو پر کن');return;}
   if(!/^(09\d{9}|989\d{9}|\+989\d{9})$/.test(phone)){toast('شماره موبایل معتبر وارد کن (مثلاً ۰۹۱۲۳۴۵۶۷۸۹)');return;}
   if(!/^\d{10}$/.test(zip)){toast('کد پستی باید دقیقاً ۱۰ رقم باشد');return;}
@@ -1780,7 +1853,18 @@ async function finalizeOrder(platform){
   }
   if(popup){ try { popup.location.href = targetUrl; } catch(e){ window.open(targetUrl, '_blank'); } }
   else { window.open(targetUrl, '_blank'); }
-  closeCart();
+  const card = safeCardNumber();
+  const done = document.getElementById('step-3');
+  if(done){
+    done.innerHTML = `<h2>سفارش ثبت شد</h2><code>${orderCode}</code><p>مبلغ: ${finalTotal.toLocaleString()} تومان</p>${card ? `<p>کارت: <span dir="ltr">${esc(card)}</span><br>${esc(SHOP_SETTINGS.cardName||'')}</p>` : ''}<a class="btn-full" href="${targetUrl}" target="_blank" rel="noopener">ارسال فاکتور</a><button class="btn-full gray" onclick="closeCart()">بستن</button>`;
+    const step2 = document.getElementById('step-2');
+    if(step2) step2.style.display='none';
+    const progress = document.querySelector('.checkout-progress');
+    if(progress) progress.style.display='none';
+    done.style.display='block';
+  } else {
+    closeCart();
+  }
   cart = [];
   updateCartBadge();
   renderCart();
@@ -2045,33 +2129,33 @@ async function loadDiscountCodes(){
 function updateAdminDate(){ const el=document.getElementById('adminDate'); if(!el)return; const now=new Date(); el.textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
 
 async function init(){
+  if(window.lucide) lucide.createIcons();
   await loadBannerSettings();
   await loadDiscountCodes();
   await loadProducts();
+  restoreCart();
   renderMainCats();
-  document.getElementById('loadingMsg').style.display='none';
+  const loadingMsg = document.getElementById('loadingMsg');
+  if(loadingMsg) loadingMsg.style.display='none';
+  document.getElementById('loading-screen')?.classList.add('hidden');
+  setTimeout(()=>document.getElementById('loading-screen')?.remove(),650);
   applyFilters();
   renderDiscountTrack();
   updateSocialLinks();
-  
+
   // ===== مدیریت URL اولیه =====
   const route = parseHash();
-  if (route.page === 'product-detail' && route.productId) {
-    // اگه URL محصول داشت، بازش کن
-    setTimeout(() => openProductDetail(route.productId, true, route.slug), 500);
-  } else {
-    handleRoute(route);
-  }
-  
-  setTimeout(()=>{
-    const ls=document.getElementById('loading-screen');
-    if(ls){ls.classList.add('hidden');setTimeout(()=>ls.remove(),300);}
-    if(window.lucide) lucide.createIcons();
-    updateAdminDate();
-    setInterval(updateAdminDate,60000);
-  },120);
+  if(route && route.type === 'product') openProductDetail(route.id, true, route.slug);
+  else if(route && route.type === 'category') navigateToCategory(route.category);
+  else navigateTo('home');
+
+  setInterval(updateAdminDate,60000);
 }
-window.onload=function(){init();};
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init, {once:true});
+}else{
+  init();
+}
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"15f25a5eaeed421eb2cacc1285fc0d1f","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
