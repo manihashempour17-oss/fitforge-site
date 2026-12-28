@@ -1765,17 +1765,28 @@ function removeFloatingPair(index){ if(!confirm('این جفت عکس حذف ب�
 async function uploadToServer(file){
   const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
   if(!token) throw new Error('برای آپلود، ابتدا وارد پنل مدیریت شوید');
+  if(!file || !file.type.startsWith('image/')) throw new Error('فایل انتخاب‌شده تصویر نیست');
+  if(file.size > 5 * 1024 * 1024) throw new Error('حجم تصویر نباید بیشتر از ۵ مگابایت باشد');
   const formData = new FormData();
   formData.append('image', file);
-  const res = await fetch(API_URL + '/upload', {
-    method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + token },
-    body: formData
-  });
+  let res;
+  try {
+    res = await fetch(API_URL + '/upload', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token },
+      body: formData
+    });
+  } catch(e){ throw new Error('ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کنید'); }
   const text = await res.text();
   let data = {};
   try { data = text ? JSON.parse(text) : {}; } catch(e){}
-  if(!res.ok || !safeUrl(data.url)) throw new Error('آپلود توسط سرور پذیرفته نشد');
+  if(!res.ok || !safeUrl(data.url)){
+    if(data && data.error) throw new Error(data.error);
+    if(res.status === 401) throw new Error('نشست مدیریت منقضی شده است؛ از پنل خارج شوید و دوباره وارد شوید');
+    if(res.status === 413) throw new Error('حجم تصویر نباید بیشتر از ۵ مگابایت باشد');
+    if(res.status === 503) throw new Error('فضای ذخیره‌سازی تصاویر روی سرور هنوز تنظیم نشده است (R2)؛ با پشتیبانی فنی تماس بگیرید');
+    throw new Error('آپلود توسط سرور پذیرفته نشد (خطای ' + res.status + ')');
+  }
   return data.url;
 }
 async function uploadBannerImage(input, targetId){
