@@ -151,8 +151,17 @@ header{position:sticky;top:0;z-index:200;display:flex;justify-content:space-betw
 /* Special Offers */
 .discount-section{margin:2rem 0 2.4rem;}
 .discount-track-wrap{overflow-x:auto;scrollbar-width:thin;padding-bottom:.4rem;}
-.discount-track{display:flex;gap:1rem;width:max-content;animation:scrollOffers 32s linear infinite;}
+.discount-track{display:flex;gap:1rem;width:max-content;animation:scrollOffers 32s linear infinite;will-change:transform;}
+.discount-group{display:flex;gap:1rem;flex:0 0 auto;}
 .discount-track:hover{animation-play-state:paused;}
+.discount-track-wrap{overflow:hidden;position:relative;}
+.banner-live-preview{border:1px solid var(--line);border-radius:12px;padding:.65rem;background:var(--bg);margin-top:.65rem;}
+.banner-live-preview img{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:8px;}
+.banner-preview-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
+.banner-preview-pair>div{min-width:0;}
+.banner-preview-pair small{display:block;color:var(--muted);margin-bottom:.35rem;}
+.banner-help{background:rgba(120,160,100,.09);border:1px dashed var(--line);border-radius:10px;padding:.7rem;margin:.5rem 0;color:var(--muted);font-size:.78rem;line-height:1.8;}
+.banner-admin-grid .settings-card{min-width:0;}
 @keyframes scrollOffers{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .d-mini{width:205px;flex-shrink:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:.9rem;cursor:pointer;transition:.22s;display:flex;flex-direction:column;gap:.35rem;}
 .d-mini:hover{border-color:var(--primary);transform:translateY(-3px);}
@@ -432,20 +441,20 @@ header{position:sticky;top:0;z-index:200;display:flex;justify-content:space-betw
   <section aria-label="دسته‌بندی‌های اصلی">
     <div class="section-head"><h2>دسته‌بندی‌های اصلی</h2></div>
     <div class="home-cats-grid">
-      <div class="home-cat-card" onclick="goShopWithCat('suppl')">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=700&q=75" alt="مکمل‌ها">
+      <div class="home-cat-card" data-category-image="suppl" onclick="goShopWithCat('suppl')">
+        <img id="home-cat-suppl" data-default-src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=700&q=75" loading="lazy" src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=700&q=75" alt="مکمل‌ها">
         <div class="cat-content"><span>مکمل‌ها</span><i data-lucide="pill"></i></div>
       </div>
-      <div class="home-cat-card" onclick="goShopWithCat('gear')">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=75" alt="تجهیزات ورزشی">
+      <div class="home-cat-card" data-category-image="gear" onclick="goShopWithCat('gear')">
+        <img id="home-cat-gear" data-default-src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=75" loading="lazy" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=75" alt="تجهیزات ورزشی">
         <div class="cat-content"><span>تجهیزات ورزشی</span><i data-lucide="dumbbell"></i></div>
       </div>
-      <div class="home-cat-card" onclick="goShopWithCat('cloth-m')">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=75" alt="پوشاک مردانه">
+      <div class="home-cat-card" data-category-image="cloth-m" onclick="goShopWithCat('cloth-m')">
+        <img id="home-cat-cloth-m" data-default-src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=75" loading="lazy" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=75" alt="پوشاک مردانه">
         <div class="cat-content"><span>پوشاک مردانه</span><i data-lucide="shirt"></i></div>
       </div>
-      <div class="home-cat-card" onclick="goShopWithCat('cloth-w')">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=700&q=75" alt="پوشاک بانوان">
+      <div class="home-cat-card" data-category-image="cloth-w" onclick="goShopWithCat('cloth-w')">
+        <img id="home-cat-cloth-w" data-default-src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=700&q=75" loading="lazy" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=700&q=75" alt="پوشاک بانوان">
         <div class="cat-content"><span>پوشاک بانوان</span><i data-lucide="sparkles"></i></div>
       </div>
     </div>
@@ -657,11 +666,17 @@ header{position:sticky;top:0;z-index:200;display:flex;justify-content:space-betw
       <div class="admin-panel-section" id="admin-banners" style="display:none">
         <div class="section-toolbar"><h3>🎨 مدیریت بنر اصلی</h3><button class="btn-primary" type="button" onclick="saveBannerSettings()"><i data-lucide="save"></i> ذخیره تغییرات</button></div>
         <div class="banner-admin-grid">
-          <div class="settings-card"><h3>🖼️ عکس پس‌زمینه</h3><div class="form-group"><label>لینک عکس</label><input type="text" id="ban-bg"></div><div class="form-group"><label>آپلود عکس</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'ban-bg')"></div><div class="img-preview" id="preview-bg"></div></div>
+          <div class="settings-card"><h3>🖼️ تصویر بنر اصلی</h3><div class="banner-help">پیشنهاد اندازه: دسکتاپ <b>1920×720 پیکسل</b> (نسبت 8:3) · موبایل <b>900×1200 پیکسل</b> (نسبت 3:4). فرمت WebP یا JPG، ترجیحاً زیر 500KB.</div><div class="form-group"><label>لینک تصویر دسکتاپ</label><input type="url" id="ban-bg" placeholder="https://..."></div><div class="form-group"><label>آپلود تصویر دسکتاپ</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'ban-bg')"></div><div class="form-group"><label>لینک تصویر موبایل (اختیاری)</label><input type="url" id="ban-bg-mobile" placeholder="در صورت خالی بودن، تصویر دسکتاپ استفاده می‌شود"></div><div class="form-group"><label>آپلود تصویر موبایل</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'ban-bg-mobile')"></div><div class="banner-live-preview banner-preview-pair"><div><small>پیش‌نمایش دسکتاپ</small><div id="preview-bg"></div></div><div><small>پیش‌نمایش موبایل</small><div id="preview-bg-mobile"></div></div></div></div>
           <div class="settings-card"><h3>📸 لوگو اینستاگرام</h3><div class="form-group"><label>لینک لوگو</label><input type="text" id="ban-insta-logo"></div><div class="form-group"><label>آپلود لوگو</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'ban-insta-logo')"></div><div class="img-preview" id="preview-insta-logo"></div><small style="color:var(--muted);font-size:.75rem">اگه خالی بذاری، آیکون پیش‌فرض اینستاگرام نمایش داده میشه</small></div>
           <div class="settings-card"><h3>⏱️ سرعت چرخش (ثانیه)</h3><div class="form-group"><label>بازه زمانی</label><input type="number" id="ban-speed" min="1" max="60" value="4"></div></div>
           <div class="settings-card"><h3>📱 یوزرنیم اینستاگرام</h3><div class="form-group"><label>بدون @</label><input type="text" id="ban-insta"></div></div>
           <div class="settings-card" style="grid-column:1/-1"><h3>✍️ متن بنر</h3><div class="banner-admin-grid"><div class="form-group"><label>عنوان</label><input type="text" id="ban-title"></div><div class="form-group"><label>زیرعنوان</label><input type="text" id="ban-text"></div><div class="form-group"><label>متن دکمه</label><input type="text" id="ban-btn"></div></div></div>
+          <div class="settings-card" style="grid-column:1/-1"><h3>🗂️ تصاویر دسته‌بندی‌های صفحهٔ خانه</h3><p style="color:var(--muted);font-size:.82rem;line-height:1.8">برای هر دسته‌بندی می‌توانی تصویر جداگانهٔ دسکتاپ و موبایل تنظیم کنی. پیش‌نمایش‌ها با تغییر لینک یا آپلود فوراً به‌روزرسانی می‌شوند.</p><div class="banner-admin-grid">
+            <div class="settings-card"><h4>مکمل‌ها</h4><div class="banner-help">دسکتاپ: <b>900×600</b> · موبایل: <b>720×900</b> پیکسل</div><label>لینک دسکتاپ</label><input id="cat-suppl-desktop" type="url" oninput="updateBannerPreview()"><label>آپلود دسکتاپ</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-suppl-desktop')"><label>لینک موبایل</label><input id="cat-suppl-mobile" type="url" oninput="updateBannerPreview()"><label>آپلود موبایل</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-suppl-mobile')"><div class="banner-live-preview banner-preview-pair"><div><small>دسکتاپ</small><div id="preview-cat-suppl-desktop"></div></div><div><small>موبایل</small><div id="preview-cat-suppl-mobile"></div></div></div></div>
+            <div class="settings-card"><h4>تجهیزات ورزشی</h4><div class="banner-help">دسکتاپ: <b>900×600</b> · موبایل: <b>720×900</b> پیکسل</div><label>لینک دسکتاپ</label><input id="cat-gear-desktop" type="url" oninput="updateBannerPreview()"><label>آپلود دسکتاپ</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-gear-desktop')"><label>لینک موبایل</label><input id="cat-gear-mobile" type="url" oninput="updateBannerPreview()"><label>آپلود موبایل</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-gear-mobile')"><div class="banner-live-preview banner-preview-pair"><div><small>دسکتاپ</small><div id="preview-cat-gear-desktop"></div></div><div><small>موبایل</small><div id="preview-cat-gear-mobile"></div></div></div></div>
+            <div class="settings-card"><h4>پوشاک مردانه</h4><div class="banner-help">دسکتاپ: <b>900×600</b> · موبایل: <b>720×900</b> پیکسل</div><label>لینک دسکتاپ</label><input id="cat-cloth-m-desktop" type="url" oninput="updateBannerPreview()"><label>آپلود دسکتاپ</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-cloth-m-desktop')"><label>لینک موبایل</label><input id="cat-cloth-m-mobile" type="url" oninput="updateBannerPreview()"><label>آپلود موبایل</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-cloth-m-mobile')"><div class="banner-live-preview banner-preview-pair"><div><small>دسکتاپ</small><div id="preview-cat-cloth-m-desktop"></div></div><div><small>موبایل</small><div id="preview-cat-cloth-m-mobile"></div></div></div></div>
+            <div class="settings-card"><h4>پوشاک بانوان</h4><div class="banner-help">دسکتاپ: <b>900×600</b> · موبایل: <b>720×900</b> پیکسل</div><label>لینک دسکتاپ</label><input id="cat-cloth-w-desktop" type="url" oninput="updateBannerPreview()"><label>آپلود دسکتاپ</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-cloth-w-desktop')"><label>لینک موبایل</label><input id="cat-cloth-w-mobile" type="url" oninput="updateBannerPreview()"><label>آپلود موبایل</label><input type="file" accept="image/*" onchange="uploadBannerImage(this,'cat-cloth-w-mobile')"><div class="banner-live-preview banner-preview-pair"><div><small>دسکتاپ</small><div id="preview-cat-cloth-w-desktop"></div></div><div><small>موبایل</small><div id="preview-cat-cloth-w-mobile"></div></div></div></div>
+          </div></div>
           <div class="settings-card" style="grid-column:1/-1"><h3>🎈 جفت عکس‌های شناور</h3><div id="floating-images-list"></div><button class="btn-primary" type="button" onclick="addFloatingPair()"><i data-lucide="plus-circle"></i> افزودن جفت عکس</button></div>
         </div>
       </div>
@@ -701,7 +716,7 @@ header{position:sticky;top:0;z-index:200;display:flex;justify-content:space-betw
     <div class="form-group"><label>عکس دوم (اختیاری)</label><input type="text" id="pf-img2"><input type="file" accept="image/*" style="margin-top:6px" onchange="uploadProductImage(this,'pf-img2','upload-progress-2')"><div id="upload-progress-2" class="upload-progress"></div></div>
     <div class="form-group"><label>طعم‌ها / رنگ‌ها (با کاما)</label><input type="text" id="pf-flavors"></div>
     <div class="form-group"><label>دسته‌بندی</label><select id="pf-cat"></select></div>
-    <div class="form-group"><label>تخفیف (%)</label><input type="number" id="pf-discount" value="0"></div>
+    <div class="form-group"><label>تخفیف (%)</label><input type="number" id="pf-discount" value="0" min="0" max="95"></div><div class="form-group"><label>پایان تخفیف (اختیاری)</label><input type="datetime-local" id="pf-discount-until"><small style="color:var(--muted)">پس از این زمان، تخفیف محصول به‌صورت خودکار غیرفعال می‌شود.</small></div>
     <div class="form-group"><label>موجودی</label><input type="number" id="pf-stock" value="10"></div>
     <div class="form-group"><label>توضیحات</label><textarea id="pf-desc" rows="3"></textarea></div>
     <button class="btn-full green" type="button" onclick="saveProductForm()">ذخیره</button>
@@ -824,7 +839,8 @@ let editingProductId=null,globalLiraRate=5000,currentPage=1;
 const itemsPerPage=20;
 let currentDetailProduct=null,currentDetailQty=1,currentDetailFlavor=null;
 let currentQvProduct=null,currentQvQty=1,currentQvFlavor=null;
-let bannerSettings={bg:'',floatingPairs:[],rotationSpeed:4,title:'',text:'',btn:''};
+let bannerSettings={bg:'',bgMobile:'',categoryImages:{},floatingPairs:[],rotationSpeed:4,title:'',text:'',btn:''};
+let productDiscountExpiries=Object.create(null);
 let floatingPairIndex=0,floatingTimer=null;
 
 // URL & History Routing State (restored from original FitForge source)
@@ -1024,14 +1040,18 @@ function updateSocialLinks(){
 function parseFloatingPairs(val){
   try{let p=typeof val==='string'?JSON.parse(val):val;if(!Array.isArray(p))return[];return p.filter(x=>x&&safeUrl(x.left)&&safeUrl(x.right)&&!isPlaceholder(x.left)&&!isPlaceholder(x.right));}catch(e){return[];}
 }
+function readBannerExtras(raw){let categoryImages={};let bgMobile='';let pairs=[];try{const arr=typeof raw==='string'?JSON.parse(raw):raw;if(Array.isArray(arr)){for(const item of arr){if(item&&item.__fitforgeMeta==='categoryImages'){if(item.data&&typeof item.data==='object')categoryImages=item.data;bgMobile=item.bgMobile||bgMobile;}else if(item&&safeUrl(item.left)&&safeUrl(item.right))pairs.push(item);}}}catch(e){}return {categoryImages,bgMobile,pairs};}
+function toLocalDateTimeInput(value){const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';const pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;}
+function getEffectiveDiscount(p){const d=Number(p?.discount)||0;const until=productDiscountExpiries[String(p?.id||'')];const end=until?new Date(until).getTime():NaN;return Number.isFinite(end)&&Date.now()>=end?0:d;}
+function applyCategoryImages(){const mobile=window.matchMedia&&window.matchMedia('(max-width:700px)').matches;['suppl','gear','cloth-m','cloth-w'].forEach(k=>{const el=document.getElementById('home-cat-'+k);const cfg=bannerSettings.categoryImages?.[k]||{};const url=(mobile?cfg.mobile:cfg.desktop)||cfg.desktop||cfg.mobile;const fallback=el?.dataset.defaultSrc||'';if(el)el.src=safeUrl(url)?proxyImage(url):fallback;});}
 function renderBanners(){
   const bgImg=document.getElementById('bannerBgImg');
-  const hasBg=!!safeUrl(bannerSettings.bg)&&!isPlaceholder(bannerSettings.bg);
-  if(bgImg){bgImg.style.display=hasBg?'block':'none';if(hasBg)bgImg.src=proxyImage(bannerSettings.bg);}
+  const mobile=window.matchMedia&&window.matchMedia('(max-width:700px)').matches;const bg=(mobile&&bannerSettings.bgMobile)||bannerSettings.bg;const hasBg=!!safeUrl(bg)&&!isPlaceholder(bg);
+  if(bgImg){bgImg.style.display=hasBg?'block':'none';if(hasBg)bgImg.src=proxyImage(bg);}
   const t=document.getElementById('bannerTitle');if(t)t.textContent=(bannerSettings.title&&bannerSettings.title!=='FitForge')?bannerSettings.title:'ENGINEER YOUR PERFORMANCE.';
   const tx=document.getElementById('bannerText');if(tx)tx.textContent=bannerSettings.text||'تجهیزات، مکمل‌ها و پوشاک ورزشی برای ساختن عملکردی بهتر.';
   const b=document.getElementById('bannerBtn');if(b)b.textContent=bannerSettings.btn||'مشاهده محصولات';
-  floatingPairIndex=0;showCurrentFloatingPair();startFloatingTimer();updateSocialLinks();
+  floatingPairIndex=0;showCurrentFloatingPair();startFloatingTimer();applyCategoryImages();updateSocialLinks();
 }
 function showCurrentFloatingPair(){
   const pairs=parseFloatingPairs(bannerSettings.floatingPairs);
@@ -1057,7 +1077,7 @@ async function loadBannerSettings(){
     if(Array.isArray(banners)&&banners.length){
       const scored=banners.map((b,idx)=>({
         b,idx,
-        pairs:parseFloatingPairs(b.floatingPairs),
+        pairs:parseFloatingPairs(b.floatingPairs),extras:readBannerExtras(b.floatingPairs),
         active:(b.active===1||b.active===true||b.active==='1')?1:0,
         order:Number(b.orderNum)||0
       }));
@@ -1066,10 +1086,12 @@ async function loadBannerSettings(){
       bannerSettings={
         id:top.id,
         bg:top.bg||bannerSettings.bg,
+        bgMobile:top.bgMobile||scored.find(x=>x.extras.bgMobile)?.extras.bgMobile||'',
+        categoryImages:scored.find(x=>Object.keys(x.extras.categoryImages||{}).length)?.extras.categoryImages||{},
         title:top.title||bannerSettings.title,
         text:top.text||bannerSettings.text,
         btn:top.btn||bannerSettings.btn,
-        floatingPairs:parseFloatingPairs(top.floatingPairs),
+        floatingPairs:readBannerExtras(top.floatingPairs).pairs,
         rotationSpeed:top.rotationSpeed||4
       };
       if(!bannerSettings.floatingPairs.length){
@@ -1085,6 +1107,7 @@ async function loadShopSettings(){
     const s=await apiCall('/settings');
     if(s&&typeof s==='object'){
       SHOP_SETTINGS={...SHOP_SETTINGS,...s};
+      if(s.productDiscountExpiries){try{productDiscountExpiries=typeof s.productDiscountExpiries==='string'?JSON.parse(s.productDiscountExpiries):s.productDiscountExpiries;}catch(e){productDiscountExpiries=Object.create(null);}}
       const r=parseFloat(s.liraRate);
       if(Number.isFinite(r)&&r>100)globalLiraRate=r;
     }
@@ -1092,21 +1115,18 @@ async function loadShopSettings(){
     SHOP_SETTINGS={...SHOP_SETTINGS,cardNumber:SHOP_SETTINGS.cardNumber||FALLBACK_SETTINGS.cardNumber,cardName:SHOP_SETTINGS.cardName||FALLBACK_SETTINGS.cardName};
     if(!Number.isFinite(globalLiraRate)||globalLiraRate<=100)globalLiraRate=FALLBACK_SETTINGS.liraRate;
   }
-  updateSocialLinks();updatePricingPreview();renderCart();
+  updateSocialLinks();updatePricingPreview();renderCart();applyFilters();renderDiscountTrack();
   return SHOP_SETTINGS;
 }
 
 function renderDiscountTrack(){
   const track=document.getElementById('discountTrack');const sec=document.getElementById('specialOffersSection');
   if(!track||!sec)return;
-  const disc=allProducts.filter(p=>Number(p.discount)>0);
+  const disc=allProducts.filter(p=>getEffectiveDiscount(p)>0);
   if(!disc.length){sec.style.display='none';return;}
   sec.style.display='block';
-  track.innerHTML=[...disc,...disc].map(p=>{
-    const finalP=Math.round(Number(p.price)*(1-Number(p.discount)/100));
-    const slug=slugify(p.name);
-    return `<div class="d-mini" onclick="openProductDetail(${jsAttr(p.id)},false,${jsAttr(slug)})"><img loading="lazy" src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}"><span class="d-badge">%${esc(p.discount)} تخفیف</span><h4>${esc(p.name)}</h4><span class="op">${Number(p.price||0).toLocaleString()}</span><span class="np">${finalP.toLocaleString()} تومان</span></div>`;
-  }).join('');
+  const cards=disc.map(p=>{const discount=getEffectiveDiscount(p);const finalP=Math.round(Number(p.price)*(1-discount/100));const slug=slugify(p.name);return `<div class="d-mini" onclick="openProductDetail(${jsAttr(p.id)},false,${jsAttr(slug)})"><img loading="lazy" src="${esc(proxyImage(p.img))}" alt="${esc(p.name)}"><span class="d-badge">%${esc(discount)} تخفیف</span><h4>${esc(p.name)}</h4><span class="op">${Number(p.price||0).toLocaleString()}</span><span class="np">${finalP.toLocaleString()} تومان</span></div>`;}).join('');
+  track.innerHTML=`<div class="discount-group">${cards}</div><div class="discount-group" aria-hidden="true">${cards}</div>`;
 }
 
 function renderMainCats(){
@@ -1137,14 +1157,14 @@ function applyFilters(){
   let list=[...allProducts];
   if(currentMain)list=list.filter(p=>p.cat&&String(p.cat).startsWith(currentMain+'-'));
   if(currentSub)list=list.filter(p=>p.cat===currentSub);
-  if(onlyDiscounted)list=list.filter(p=>Number(p.discount)>0);
+  if(onlyDiscounted)list=list.filter(p=>getEffectiveDiscount(p)>0);
   if(onlyInStock)list=list.filter(p=>Number(p.stock)>0);
   if(term)list=list.filter(p=>String(p.name||'').toLowerCase().includes(term));
-  const finalP=p=>Number(p.discount)>0?Math.round(Number(p.price)*(1-Number(p.discount)/100)):Number(p.price)||0;
+  const finalP=p=>getEffectiveDiscount(p)>0?Math.round(Number(p.price)*(1-getEffectiveDiscount(p)/100)):Number(p.price)||0;
   if(sort==='price-asc')list.sort((a,b)=>finalP(a)-finalP(b));
   else if(sort==='price-desc')list.sort((a,b)=>finalP(b)-finalP(a));
   else if(sort==='name-asc')list.sort((a,b)=>String(a.name).localeCompare(String(b.name),'fa'));
-  else if(sort==='discount')list.sort((a,b)=>(Number(b.discount)||0)-(Number(a.discount)||0));
+  else if(sort==='discount')list.sort((a,b)=>(getEffectiveDiscount(b))-(getEffectiveDiscount(a)));
   renderProductsWithPagination(list);
 }
 function renderProductsWithPagination(list){
@@ -1157,7 +1177,7 @@ function renderProducts(list){
   const grid=document.getElementById('products-grid');if(!grid)return;
   if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2.5rem;color:var(--muted)">محصولی با این فیلترها یافت نشد. فیلترها را تغییر دهید.</div>';return;}
   grid.innerHTML=list.map(p=>{
-    const disc=Number(p.discount)||0;
+    const disc=getEffectiveDiscount(p);
     const finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
     const stock=Number(p.stock)||0;
     const badge=stock<=0?'<span class="stock-badge stock-out">ناموجود</span>':(stock<=3?`<span class="stock-badge stock-low">فقط ${stock} عدد</span>`:'<span class="stock-badge stock-ok">موجود</span>');
@@ -1191,7 +1211,7 @@ function goToPage(page){currentPage=page;applyFilters();}
 function openQuickView(id){
   const p=allProducts.find(x=>String(x.id)===String(id));if(!p)return;
   currentQvProduct=p;currentQvQty=1;currentQvFlavor=null;
-  const disc=Number(p.discount)||0,finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
+  const disc=getEffectiveDiscount(p),finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
   document.getElementById('qv-img').src=proxyImage(p.img);
   document.getElementById('qv-title').textContent=p.name;
   document.getElementById('qv-price').textContent=finalP.toLocaleString()+' تومان';
@@ -1215,7 +1235,7 @@ function addQvToCart(){
   const p=currentQvProduct;
   if((p.flavors||'').trim()&&!currentQvFlavor){toast('طعم یا رنگ را انتخاب کنید');return;}
   if(qtyInCart(p.id)+currentQvQty>Number(p.stock)){toast('بیشتر از موجودی امکان‌پذیر نیست');return;}
-  const disc=Number(p.discount)||0,finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
+  const disc=getEffectiveDiscount(p),finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
   const ex=cart.find(i=>String(i.id)===String(p.id)&&i.flavor===currentQvFlavor);
   if(ex)ex.qty+=currentQvQty;else cart.push({id:p.id,name:p.name,img:p.img,price:finalP,shippingCost:Number(p.shippingCost)||0,flavor:currentQvFlavor||null,qty:currentQvQty});
   updateCartBadge();renderCart();closeQuickView();toast('✅ به سبد خرید اضافه شد');
@@ -1227,7 +1247,7 @@ function openProductDetail(id,fromHistory=false,slug=null){
   detailReturnHash=(location.hash&&!location.hash.startsWith('#product-detail'))?location.hash
     :(location.search&&!new URLSearchParams(location.search).has('p')?location.search+location.hash:'#home');
   currentDetailProduct=p;currentDetailQty=1;currentDetailFlavor=null;
-  const disc=Number(p.discount)||0,finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
+  const disc=getEffectiveDiscount(p),finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
   document.getElementById('pd-title').textContent=p.name;
   document.getElementById('pd-price').innerHTML=disc>0?`${finalP.toLocaleString()} تومان <span class="old-price">${Number(p.price||0).toLocaleString()}</span>`:`${finalP.toLocaleString()} تومان`;
   document.getElementById('pd-shipping').textContent='🚚 هزینه ارسال: '+(Number(p.shippingCost)>0?Number(p.shippingCost).toLocaleString()+' تومان':'محاسبه در فاکتور');
@@ -1271,7 +1291,7 @@ function addDetailToCart(){
   if(!currentDetailProduct)return;const p=currentDetailProduct;
   if((p.flavors||'').trim()&&!currentDetailFlavor){toast('لطفاً طعم یا رنگ را انتخاب کنید');return;}
   if(qtyInCart(p.id)+currentDetailQty>Number(p.stock)){toast('بیشتر از موجودی امکان‌پذیر نیست');return;}
-  const disc=Number(p.discount)||0,finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
+  const disc=getEffectiveDiscount(p),finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
   const ex=cart.find(i=>String(i.id)===String(p.id)&&i.flavor===currentDetailFlavor);
   if(ex)ex.qty+=currentDetailQty;else cart.push({id:p.id,name:p.name,img:p.img,price:finalP,shippingCost:Number(p.shippingCost)||0,flavor:currentDetailFlavor||null,qty:currentDetailQty});
   updateCartBadge();renderCart();closeProductDetail();toast('✅ به سبد خرید اضافه شد');
@@ -1311,7 +1331,7 @@ function restoreCart(){
       const p=allProducts.find(x=>String(x.id)===String(i.id));
       if(!p||Number(p.stock)<=0)return false;
       i.qty=Math.max(1,Math.min(Number(i.qty)||1,Number(p.stock)||1));
-      i.price=Number(p.discount)>0?Math.round(Number(p.price)*(1-Number(p.discount)/100)):Number(p.price)||0;
+      i.price=getEffectiveDiscount(p)>0?Math.round(Number(p.price)*(1-getEffectiveDiscount(p)/100)):Number(p.price)||0;
       i.shippingCost=Number(p.shippingCost)||0;
       return true;
     });
@@ -1322,7 +1342,7 @@ function addToCart(id){
   const p=allProducts.find(x=>String(x.id)===String(id));if(!p||Number(p.stock)<=0)return;
   if((p.flavors||'').trim()){openQuickView(id);return;}
   if(qtyInCart(id)+1>Number(p.stock)){toast('بیشتر از موجودی امکان‌پذیر نیست');return;}
-  const disc=Number(p.discount)||0,finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
+  const disc=getEffectiveDiscount(p),finalP=disc>0?Math.round(Number(p.price)*(1-disc/100)):Number(p.price)||0;
   const ex=cart.find(i=>String(i.id)===String(p.id)&&!i.flavor);
   if(ex)ex.qty+=1;else cart.push({id:p.id,name:p.name,img:p.img,price:finalP,shippingCost:Number(p.shippingCost)||0,flavor:null,qty:1});
   updateCartBadge();renderCart();toast('به سبد اضافه شد');
@@ -1589,13 +1609,14 @@ function openProductForm(id){
     document.getElementById('pf-flavors').value=p.flavors||'';
     sel.value=p.cat;
     document.getElementById('pf-discount').value=p.discount||0;
+    document.getElementById('pf-discount-until').value=productDiscountExpiries[String(p.id)]?toLocalDateTimeInput(productDiscountExpiries[String(p.id)]):'';
     document.getElementById('pf-stock').value=p.stock||0;
     document.getElementById('pf-desc').value=p.desc||'';
     calculateProductPrice();
   }else{
     document.getElementById('pf-title').textContent='محصول جدید';
     ['pf-name','pf-price-lira','pf-shipping','pf-img','pf-img2','pf-flavors','pf-desc'].forEach(i=>document.getElementById(i).value='');
-    document.getElementById('pf-profit').value=35;document.getElementById('pf-discount').value=0;document.getElementById('pf-stock').value=10;document.getElementById('pf-price-toman-display').textContent='۰ تومان';
+    document.getElementById('pf-profit').value=35;document.getElementById('pf-discount').value=0;document.getElementById('pf-discount-until').value='';document.getElementById('pf-stock').value=10;document.getElementById('pf-price-toman-display').textContent='۰ تومان';
   }
   productFormReturnHash=location.hash||location.search||'#home';
   document.getElementById('product-form-modal').style.display='block';
@@ -1611,21 +1632,23 @@ async function saveProductForm(){
   const liraPrice=parseFloat(document.getElementById('pf-price-lira').value)||0,shippingCost=parseFloat(document.getElementById('pf-shipping').value)||0,profitPercent=parseFloat(document.getElementById('pf-profit').value)||0;
   const data={name:document.getElementById('pf-name').value.trim(),priceLira:liraPrice,shippingCost,profitPercent,price:calculateProductFinalPrice(liraPrice,shippingCost,profitPercent),img:document.getElementById('pf-img').value.trim(),img2:document.getElementById('pf-img2').value.trim(),flavors:document.getElementById('pf-flavors').value.trim(),cat:document.getElementById('pf-cat').value,discount:parseInt(document.getElementById('pf-discount').value)||0,stock:parseInt(document.getElementById('pf-stock').value)||0,desc:document.getElementById('pf-desc').value.trim()};
   if(!data.name||!data.priceLira){toast('اسم و قیمت لیر رو پر کن');return;}
-  try{if(editingProductId)await apiCall('/products/'+editingProductId,'PUT',data);else await apiCall('/products','POST',data);closeProductForm();await loadProducts();renderAdminProducts();applyFilters();toast('ذخیره شد');}catch(e){toast('خطا در ذخیره');}
+  try{let saved;if(editingProductId)saved=await apiCall('/products/'+editingProductId,'PUT',data);else saved=await apiCall('/products','POST',data);await loadProducts();const productId=editingProductId||saved?.id||allProducts.find(x=>x.name===data.name)?.id;const until=document.getElementById('pf-discount-until').value;if(productId){if(until&&data.discount>0)productDiscountExpiries[String(productId)]=new Date(until).toISOString();else delete productDiscountExpiries[String(productId)];await apiCall('/settings','POST',{productDiscountExpiries});}closeProductForm();renderAdminProducts();applyFilters();renderDiscountTrack();toast('ذخیره شد');}catch(e){toast('خطا در ذخیره: '+(e.message||''));}
 }
 async function deleteProduct(id){if(!confirm('این محصول حذف بشه؟'))return;try{await apiCall('/products/'+id,'DELETE');await loadProducts();renderAdminProducts();applyFilters();toast('حذف شد');}catch(e){toast('خطا');}}
 async function uploadToServer(file){const token=sessionStorage.getItem(ADMIN_TOKEN_KEY);if(!token)throw new Error('برای آپلود، ابتدا وارد پنل مدیریت شوید');const fd=new FormData();fd.append('image',file);const res=await fetch(API_URL+'/upload',{method:'POST',headers:{Authorization:'Bearer '+token},body:fd});const data=await res.json().catch(()=>({}));if(!res.ok||!safeUrl(data.url))throw new Error('آپلود توسط سرور پذیرفته نشد');return data.url;}
 async function uploadBannerImage(input,target){
   const f=input.files[0];if(!f)return;
-  try{
-    const u=await uploadToServer(f);
-    document.getElementById(target).value=u;
-    const prevId=target==='ban-insta-logo'?'preview-insta-logo':'preview-'+target.replace('ban-','');
-    const prevEl=document.getElementById(prevId);if(prevEl)prevEl.innerHTML=`<img src="${esc(u)}" alt="">`;
-    toast('✅ عکس بارگذاری شد');
-  }catch(e){toast(e.message||'خطا در آپلود عکس');}
-  input.value='';
+  try{const u=await uploadToServer(f);const field=document.getElementById(target);if(field)field.value=u;updateBannerPreview();toast('✅ عکس بارگذاری شد');}
+  catch(e){toast(e.message||'خطا در آپلود عکس');}input.value='';
 }
+function updateBannerPreview(){
+  const ids=['ban-bg','ban-bg-mobile','ban-insta-logo','cat-suppl-desktop','cat-suppl-mobile','cat-gear-desktop','cat-gear-mobile','cat-cloth-m-desktop','cat-cloth-m-mobile','cat-cloth-w-desktop','cat-cloth-w-mobile'];
+  ids.forEach(id=>{const input=document.getElementById(id);if(!input)return;const preview=document.getElementById(id.startsWith('cat-')?'preview-'+id:'preview-'+id.replace(/^ban-/,''));if(!preview)return;const url=input.value.trim();preview.innerHTML=safeUrl(url)?`<img src="${esc(proxyImage(url))}" alt="پیش‌نمایش">`:'<small style="color:var(--muted)">تصویری انتخاب نشده</small>';});
+  const bg=document.getElementById('ban-bg')?.value.trim()||'';const bgm=document.getElementById('ban-bg-mobile')?.value.trim()||'';if(safeUrl(bg)||safeUrl(bgm)){const im=document.getElementById('bannerBgImg');const chosen=(window.matchMedia&&window.matchMedia('(max-width:700px)').matches&&safeUrl(bgm))?bgm:bg;if(im&&safeUrl(chosen)){im.src=proxyImage(chosen);im.style.display='block';}}
+  const cats={};['suppl','gear','cloth-m','cloth-w'].forEach(k=>cats[k]={desktop:document.getElementById('cat-'+k+'-desktop')?.value.trim()||'',mobile:document.getElementById('cat-'+k+'-mobile')?.value.trim()||''});
+  const old=bannerSettings.categoryImages||{};bannerSettings.categoryImages={...old,...cats};applyCategoryImages();
+}
+
 async function uploadProductImage(input,field,progId){
   const f=input.files[0];if(!f)return;
   const pr=document.getElementById(progId);pr.classList.add('show');pr.textContent='⏳ در حال آپلود...';pr.style.color='#4caf50';
@@ -1635,14 +1658,16 @@ async function uploadProductImage(input,field,progId){
 }
 function loadBannerForm(){
   document.getElementById('ban-bg').value=bannerSettings.bg||'';
+  document.getElementById('ban-bg-mobile').value=bannerSettings.bgMobile||'';
+  ['suppl','gear','cloth-m','cloth-w'].forEach(k=>{const v=bannerSettings.categoryImages?.[k]||{};document.getElementById('cat-'+k+'-desktop').value=v.desktop||'';document.getElementById('cat-'+k+'-mobile').value=v.mobile||'';});
   document.getElementById('ban-title').value=bannerSettings.title||'';
   document.getElementById('ban-text').value=bannerSettings.text||'';
   document.getElementById('ban-btn').value=bannerSettings.btn||'';
   document.getElementById('ban-speed').value=bannerSettings.rotationSpeed||4;
   document.getElementById('ban-insta').value=SHOP_SETTINGS.instagram||'';
   document.getElementById('ban-insta-logo').value=SHOP_SETTINGS.instagramLogo||'';
-  document.getElementById('preview-bg').innerHTML=bannerSettings.bg?`<img src="${esc(proxyImage(bannerSettings.bg))}" alt="">`:'';
   document.getElementById('preview-insta-logo').innerHTML=SHOP_SETTINGS.instagramLogo?`<img src="${esc(proxyImage(SHOP_SETTINGS.instagramLogo))}" alt="">`:'';
+  updateBannerPreview();
   renderFloatingPairsList();
 }
 function renderFloatingPairsList(){
@@ -1655,15 +1680,11 @@ function removeFloatingPair(i){if(!confirm('این جفت عکس حذف بشه؟
 async function saveBannerSettings(){
   const pairs=[];
   document.querySelectorAll('.floating-pair').forEach(el=>{const l=el.querySelector('.pair-left').value.trim(),r=el.querySelector('.pair-right').value.trim();if(l&&r)pairs.push({left:l,right:r});});
-  const data={
-    bg:document.getElementById('ban-bg').value.trim()||bannerSettings.bg,
-    title:document.getElementById('ban-title').value.trim()||bannerSettings.title,
-    text:document.getElementById('ban-text').value.trim()||bannerSettings.text,
-    btn:document.getElementById('ban-btn').value.trim()||bannerSettings.btn,
-    rotationSpeed:parseInt(document.getElementById('ban-speed').value)||4,
-    floatingPairs:pairs.length?pairs:bannerSettings.floatingPairs
-  };
-  try{await apiCall('/banners','POST',data);bannerSettings={...bannerSettings,...data};renderBanners();toast('✅ بنر ذخیره شد!');}catch(e){toast('خطا در ذخیره');}
+  const categoryImages=Object.fromEntries(['suppl','gear','cloth-m','cloth-w'].map(k=>[k,{desktop:document.getElementById('cat-'+k+'-desktop').value.trim(),mobile:document.getElementById('cat-'+k+'-mobile').value.trim()}]));
+  const bgMobile=document.getElementById('ban-bg-mobile').value.trim();
+  const data={bg:document.getElementById('ban-bg').value.trim()||bannerSettings.bg,bgMobile,categoryImages,title:document.getElementById('ban-title').value.trim()||bannerSettings.title,text:document.getElementById('ban-text').value.trim()||bannerSettings.text,btn:document.getElementById('ban-btn').value.trim()||bannerSettings.btn,rotationSpeed:parseInt(document.getElementById('ban-speed').value)||4};
+  const payload={...data,floatingPairs:[...pairs,{__fitforgeMeta:'categoryImages',bgMobile,data:categoryImages}]};
+  try{await apiCall('/banners','POST',payload);bannerSettings={...bannerSettings,...data,floatingPairs:pairs};renderBanners();toast('✅ بنر و تصاویر دسته‌بندی ذخیره شدند!');}catch(e){toast('خطا در ذخیره: '+(e.message||''));}
 }
 async function renderOrders(){
   const box=document.getElementById('orders-list');box.innerHTML='در حال بارگذاری...';
@@ -1756,6 +1777,8 @@ async function loadProducts(){
 }
 async function loadDiscountCodes(){try{const codes=await apiCall('/discounts');discountCodes=Object.create(null);codes.forEach(c=>{if(c&&c.code)discountCodes[String(c.code).toUpperCase()]=c.rate;});}catch(e){discountCodes=Object.create(null);}}
 
+window.addEventListener('resize',()=>{renderBanners();});
+setInterval(()=>{if(Object.keys(productDiscountExpiries).length){applyFilters();renderDiscountTrack();renderCart();}},60000);
 async function init(){
   if(window.lucide)lucide.createIcons();
   updateSocialLinks();
